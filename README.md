@@ -83,7 +83,7 @@ command-center/
 | ⚡ Quick Links | 8 shortcuts with Alt+Key bindings |
 | 🔋 Battery | Live battery % + charging indicator |
 | 🌐 Network | Live online/offline detection (auto-updates) |
-| 🎨 Themes | 26 themes + custom accent color · pick via 🎨 THEME button or `:theme <name>` |
+| 🎨 Themes | 28 themes + custom accent color · pick via 🎨 THEME button or `:theme <name>` |
 | 🔤 UI Font | JetBrains Mono / Space Mono / Inter / Orbitron — pick in theme picker |
 | 📐 Density | Comfortable / Compact layout toggle |
 | 👤 Display Name | Click your name in the greeting to edit it |
@@ -105,7 +105,7 @@ command-center/
 :todo add <task>       # Add task
 :todo clear            # Clear all tasks
 :pomo start/stop       # Pomodoro control
-:theme dark            # Switch theme (26 themes — see 🎨 THEME button)
+:theme dark            # Switch theme (28 themes — see 🎨 THEME button)
 :engine google         # Switch search engine (google/duckduckgo/bing)
 :bg matrix             # Switch background (matrix/stars/grid/clean)
 :price <ticker>        # Crypto/currency price
@@ -144,7 +144,7 @@ command-center/
 
 **Option 1 — GitHub Pages (recommended)**
 ```
-Enabled automatically after upload → visit https://<username>.github.io/<repo>
+Enabled automatically after upload → visit https://ahmed-rade.github.io/command-center/
 ```
 
 **Option 2 — Local server**
@@ -169,7 +169,7 @@ python3 -m http.server 8080
 
 ## 📄 License
 
-MIT — free to use and modify.
+[MIT](LICENSE) — free to use and modify. Built by Ahmed Rade.
 
 ## Contact / Support
 
