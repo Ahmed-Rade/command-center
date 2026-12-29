@@ -1,4 +1,8 @@
-# ⚡ Command Center
+<p align="center"><img src="android-chrome-512x512.png" width="96" alt="Command Center icon"></p>
+
+<h1 align="center">⚡ Command Center</h1>
+
+<p align="center"><b>A simple personal start page · English / العربية · Built by Ahmed Rade</b></p>
 
 A simple personal start page. Search, links, tasks, notes. Large text, clear buttons, no setup.
 
@@ -24,7 +28,7 @@ Live: https://ahmed-rade.github.io/command-center/
 - **Sections menu (☰)** — show or hide any panel with a switch; each panel also has a − button. Nothing is ever lost.
 - **Fullscreen (⛶) everywhere** — Todo, Notes, Quick access and Today included.
 - **Today fullscreen** — Islamic geometric design, Hijri date, big next-prayer countdown.
-- **Quick access editor** — real site icons automatically, one-tap popular sites (Gemini, DeepSeek, ChatGPT, Claude…), emoji picker, or upload your own image. Reorder with ↑ ↓.
+- **Quick access editor** — real site icons automatically, one-tap popular sites, emoji picker, or upload your own image. Reorder with ↑ ↓.
 - **Clear all data** now wipes local data, cookies, caches, service worker and IndexedDB. Browser permissions can only be reset by you (lock icon → Site settings).
 - **UI font** works in every theme (Theme default / JetBrains / Space Mono / Inter / Orbitron).
 - **Appearance picker** — one clean dialog: Light / Dark / Auto (follows your device), 8 accent colors + custom, font, density. The other 26 themes sit under "More themes".
