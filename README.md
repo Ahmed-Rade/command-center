@@ -170,3 +170,8 @@ python3 -m http.server 8080
 ## 📄 License
 
 MIT — free to use and modify.
+
+## Contact / Support
+
+Built by Ahmed Rade. For development or support inquiries: [ahmedrade.dev@gmail.com](mailto:ahmedrade.dev@gmail.com)
+
