@@ -2,7 +2,7 @@
 
 <h1 align="center">⚡ Command Center</h1>
 
-<p align="center"><b>A simple personal start page · English / العربية · Built by Ahmed Rade</b></p>
+<p align="center"><b>A simple personal start page · English / العربية · Built by Ahmed Radi</b></p>
 
 A simple personal start page. Search, links, tasks, notes. Large text, clear buttons, no setup.
 
@@ -169,9 +169,9 @@ python3 -m http.server 8080
 
 ## 📄 License
 
-[MIT](LICENSE) — free to use and modify. Built by Ahmed Rade.
+[MIT](LICENSE) — free to use and modify. Built by Ahmed Radi.
 
 ## Contact / Support
 
-Built by Ahmed Rade. For development or support inquiries: [ahmedrade.dev@gmail.com](mailto:ahmedrade.dev@gmail.com)
+Built by Ahmed Radi. For development or support inquiries: [ahmedrade.dev@gmail.com](mailto:ahmedrade.dev@gmail.com)
 
