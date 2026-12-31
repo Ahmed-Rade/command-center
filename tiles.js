@@ -2,7 +2,7 @@
 (() => {
   const grid = document.querySelector('.main-grid'); if (!grid) return;
   const root = document.documentElement;
-  const cols = () => { const w = grid.clientWidth; return w >= 1500 ? 4 : w >= 1040 ? 3 : w >= 680 ? 2 : 1; };
+  const cols = () => { const w = grid.clientWidth; const em = w / ((parseFloat(getComputedStyle(root).fontSize) || 16) / 16); return em >= 940 ? 3 : em >= 520 ? 2 : 1; };
   const sync = () => { grid.dataset.cols = cols(); };
   sync(); new ResizeObserver(sync).observe(grid);
 

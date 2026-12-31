@@ -1,11 +1,11 @@
 {
   "name": "Command Center",
   "short_name": "CmdCenter",
-  "description": "A simple personal dashboard.",
+  "description": "Personal start page: search, prayer times, tasks, notes and quick links, in English and Arabic.",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#f3f6f9",
-  "theme_color": "#f3f6f9",
+  "background_color": "#FBF9F5",
+  "theme_color": "#FBF9F5",
   "icons": [
     {
       "src": "android-chrome-192x192.png",

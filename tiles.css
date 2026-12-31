@@ -2,13 +2,12 @@
 :root { --ease: cubic-bezier(.2, .8, .2, 1); --gap: 20px; }
 :root:root:root .main-grid {
   display: grid !important; column-count: auto !important; column-width: auto !important;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   grid-auto-flow: row dense; align-items: stretch; gap: var(--gap) !important;
 }
-.main-grid[data-cols="1"] { grid-template-columns: 1fr; }
-.main-grid[data-cols="2"] { grid-template-columns: repeat(2, 1fr); }
-.main-grid[data-cols="3"] { grid-template-columns: repeat(3, 1fr); }
-.main-grid[data-cols="4"] { grid-template-columns: repeat(4, 1fr); }
+:root:root:root:root .main-grid[data-cols="1"] { grid-template-columns: repeat(1, minmax(0, 1fr)) !important; }
+:root:root:root:root .main-grid[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+:root:root:root:root .main-grid[data-cols="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 body.density-compact .main-grid { --gap: 12px; }
 
 /* tile base: flex column so rows align and content fills */
@@ -25,7 +24,6 @@ body.density-compact .main-grid { --gap: 12px; }
 #panel-habits { order: 9; } #panel-pins { order: 10; } #panel-quote { order: 11; } #panel-log { order: 12; }
 
 /* spans per column count */
-.main-grid[data-cols="4"] > :is(#panel-links, #panel-notes, #panel-quote, #panel-log),
 .main-grid[data-cols="3"] > :is(#panel-links, #panel-notes, #panel-log),
 .main-grid[data-cols="2"] > :is(#panel-links, #panel-notes, #panel-quote, #panel-log) { grid-column: span 2; }
 
@@ -58,7 +56,7 @@ body.density-compact .main-grid { --gap: 12px; }
 }
 .link-icon, .link-img { transition: transform .3s var(--ease); }
 .link-item.tile-in { animation: tileIn .5s var(--ease) backwards; animation-delay: calc(var(--j, 0) * 35ms); }
-@keyframes rowIn { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+@keyframes rowIn { from { opacity: 0; transform: translateX(var(--rx, -14px)); } to { opacity: 1; transform: none; } }
 html[dir="rtl"] .todo-item { --rx: 14px; }
 .todo-item { animation: rowIn .35s var(--ease) backwards; transition: background .2s, opacity .3s; }
 .todo-item.done { opacity: .6; }

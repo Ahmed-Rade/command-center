@@ -99,7 +99,8 @@
     else load(25.35, 55.42);
     onLang(paintStatic);
     window.addEventListener('online', () => { if (failed && lastPos) load(lastPos[0], lastPos[1]); });
-    setInterval(() => tick(false), 1000);
+    setInterval(() => { if (!document.hidden) tick(false); }, 1000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(false); });
 
     // ── Sections: show / hide any panel ──
     const PANELS = [['panel-links', 'Quick access', 'وصول سريع'], ['panel-today', 'Today & prayers', 'اليوم والصلاة'], ['panel-todo', 'To-do', 'المهام'], ['panel-notes', 'Notes', 'الملاحظات'], ['panel-status', 'Status', 'الحالة'], ['panel-pomo', 'Pomodoro', 'بومودورو'], ['panel-timer', 'Timer', 'المؤقت'], ['panel-calc', 'Calculator', 'الآلة الحاسبة'], ['panel-pins', 'Pins', 'المثبتات'], ['panel-habits', 'Habits', 'العادات'], ['panel-quote', 'Quote', 'اقتباس'], ['panel-log', 'Log', 'السجل']];
@@ -309,8 +310,8 @@
     const sysDark = () => !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
     const isAuto = () => get('cc_auto', '1') === '1';
     const curTheme = () => get('cc_theme', 'clean');
-    const DOTS_L = ['#0a5cc2', '#0f8a5f', '#c2410c', '#7c3aed', '#be185d', '#0e7490', '#b45309', '#475569'];
-    const DOTS_D = ['#5cb8ff', '#4fd18b', '#ff9f5a', '#b69cff', '#ff8fc1', '#4fd8e8', '#ffc857', '#a3b1c2'];
+    const DOTS_L = ['#9e4f32', '#0f8a5f', '#c2410c', '#7c3aed', '#be185d', '#0e7490', '#b45309', '#475569'];
+    const DOTS_D = ['#e09470', '#4fd18b', '#ff9f5a', '#b69cff', '#ff8fc1', '#4fd8e8', '#ffc857', '#a3b1c2'];
     const body = mk('div', 'ap-body', '<div><div class="ap-h" id="apH1"></div><div class="ap-seg" id="apMode"><button type="button" data-m="light"></button><button type="button" data-m="dark"></button><button type="button" data-m="auto"></button></div></div>' +
         '<div><div class="ap-h" id="apH2"></div><div class="ap-dots" id="apDots"></div></div>' +
         '<div class="ap-two"><div><div class="ap-h" id="apH3"></div><div id="apFont"></div></div><div><div class="ap-h" id="apH4"></div><div id="apDen"></div></div></div>' +

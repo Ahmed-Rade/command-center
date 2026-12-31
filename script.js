@@ -593,12 +593,12 @@ let matrixEnabled = true;
         });
     }
 
-    let last = 0;
-    function loop(ts) {
-        requestAnimationFrame(loop);
-        if (!matrixEnabled || !bgShouldRun()) return;
-        if (ts - last < 80) return; // throttle to ~12.5fps, matches original cadence
-        last = ts;
+    // idle: wake once a second instead of every frame
+    function loop() {
+        const run = matrixEnabled && bgShouldRun()
+            && (!matrixCanvas.checkVisibility || matrixCanvas.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }));
+        setTimeout(() => requestAnimationFrame(loop), run ? 80 : 1000);
+        if (!run) return;
         draw();
     }
     requestAnimationFrame(loop);
@@ -636,25 +636,26 @@ document.body.appendChild(starsCanvas);
 
     function draw() {
         ctx.clearRect(0, 0, starsCanvas.width, starsCanvas.height);
-        stars.forEach(s => {
+        ctx.fillStyle = 'rgb(205, 217, 229)';
+        for (const s of stars) {
+            ctx.globalAlpha = s.alpha;
             ctx.beginPath();
             ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(205, 217, 229, ${s.alpha})`;
             ctx.fill();
             s.x += s.vx; s.y += s.vy;
             if (s.x < 0) s.x = starsCanvas.width;
             if (s.x > starsCanvas.width) s.x = 0;
             if (s.y < 0) s.y = starsCanvas.height;
             if (s.y > starsCanvas.height) s.y = 0;
-        });
+        }
+        ctx.globalAlpha = 1;
     }
 
-    let last = 0;
-    function loop(ts) {
-        requestAnimationFrame(loop);
-        if (!starsEnabled || !bgShouldRun()) return;
-        if (ts - last < 50) return; // throttle to ~20fps, matches original cadence
-        last = ts;
+    // idle: wake once a second instead of every frame
+    function loop() {
+        const run = starsEnabled && bgShouldRun();
+        setTimeout(() => requestAnimationFrame(loop), run ? 50 : 1000);
+        if (!run) return;
         draw();
     }
     requestAnimationFrame(loop);
@@ -687,8 +688,8 @@ applyBg(savedBg);
 const THEMES = ['clean', 'cleandark', 'dark', 'light', 'solarized', 'dracula', 'minimal', 'cyber', 'nord', 'mocha', 'amber', 'synthwave', 'ocean', 'forest', 'sakura', 'monokai', 'paper', 'terminal', 'blood', 'gold', 'ice', 'autumn', 'midnight', 'void', 'coral', 'lavender', 'lime', 'copper'];
 
 const THEME_META = {
-    clean:     { swatch: ['#f3f6f9', '#0a5cc2', '#14202b', '#9a5b00'] },
-    cleandark: { swatch: ['#0c1722', '#5cb8ff', '#eef4fa', '#ffc857'] },
+    clean:     { swatch: ['#FBF9F5', '#9E4F32', '#1E2229', '#C4704F'] },
+    cleandark: { swatch: ['#12151B', '#E09470', '#F0F4F8', '#ffc857'] },
     dark:      { swatch: ['#060a0f', '#39d353', '#58a6ff', '#e3b341'] },
     light:     { swatch: ['#f6f8fa', '#1a7f37', '#0969da', '#9a6700'] },
     solarized: { swatch: ['#002b36', '#859900', '#268bd2', '#b58900'] },

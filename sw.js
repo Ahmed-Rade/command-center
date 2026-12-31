@@ -2,7 +2,7 @@
 // Cache-first for static assets so repeat visits load instantly and the
 // dashboard keeps working offline. Bump CACHE_VERSION whenever any cached
 // file changes so clients pick up the new version instead of stale assets.
-const CACHE_VERSION = 'cc-v24';
+const CACHE_VERSION = 'cc-v28';
 const PRECACHE_URLS = [
     './',
     './index.html',
@@ -16,9 +16,13 @@ const PRECACHE_URLS = [
     './tiles.css',
     './tiles.js',
     './fs.css',
+    './alabaster.css',
+    './alabaster.js',
+    './extras.js',
     './fs.js',
     './site.webmanifest',
     './favicon.ico',
+    './favicon.svg',
     './favicon-16x16.png',
     './favicon-32x32.png',
     './apple-touch-icon.png',

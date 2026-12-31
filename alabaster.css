@@ -1,0 +1,76 @@
+/* Warm Alabaster & Clay / Midnight Ink. Loads last. Colors: Clean themes only. */
+html.theme-clean, html.theme-cleandark { --font-mono:'Inter','Atkinson Hyperlegible','Cairo',system-ui,sans-serif; }
+html.theme-clean {
+  --bg-primary:#FBF9F5; --bg-secondary:#FFFDFA; --bg-tertiary:#F3EDE4; --bg-hover:#EBE2D6;
+  --text-primary:#1E2229; --text-secondary:#5F5A55; --text-accent:#9E4F32; --text-blue:#9E4F32;
+  --border-color:#E8E0D5; --border-active:#C4704F; --on-accent:#fff;
+}
+html.theme-cleandark {
+  --bg-primary:#12151B; --bg-secondary:#1A1F27; --bg-tertiary:#222833; --bg-hover:#2B323F;
+  --text-primary:#F0F4F8; --text-secondary:#A8B0BC; --text-accent:#E09470; --text-blue:#E09470;
+  --border-color:#2C333F; --border-active:#E09470; --on-accent:#12151B;
+}
+:root:root:root:root:is(.theme-clean,.theme-cleandark) .panel { background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:14px; box-shadow:0 2px 8px -4px #0003; transform:none; }
+:root:root:root:root:is(.theme-clean,.theme-cleandark) #panel-today { background:linear-gradient(225deg,color-mix(in srgb,#C4704F 16%,var(--bg-secondary)),var(--bg-secondary) 55%); }
+:is(.theme-clean,.theme-cleandark) :is(.title-bracket,.prompt-wrapper,.panel-title::after,.main-grid > .panel::before) { display:none; }
+
+/* search hero */
+.main-grid > .command-section { order:-3; margin:0; min-width:0; grid-column:1/-1; display:flex; flex-direction:column; justify-content:center; gap:18px; padding:32px; background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:18px; }
+.cc-brand { flex-wrap:wrap; text-align:center; min-width:0; display:flex; align-items:center; justify-content:center; gap:10px; font-size:calc(1.5rem * var(--scale,1)); font-weight:700; color:var(--text-primary); }
+.cc-brand svg { width:1.4em; height:1.4em; color:var(--text-accent); }
+:root:root:root .command-section #commandInput { width:100%; border:1px solid var(--border-color); border-radius:999px; padding:14px 22px; background:var(--bg-primary); }
+:root:root:root .command-section #commandInput:focus { border-color:var(--border-active); box-shadow:0 0 0 3px color-mix(in srgb,var(--text-accent) 25%,transparent); }
+.main-grid > #panel-today { order:-2; }
+.main-grid > .weather-header { order:-1; display:flex; align-items:center; justify-content:center; gap:12px; padding:18px; background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:14px; font-size:calc(1.15rem * var(--scale,1)); }
+
+/* bento rows: links, tasks, notes */
+:root:root:root:root .main-grid[data-cols] > :is(#panel-links,#panel-todo,#panel-notes) { grid-column:span 1; }
+:root:root:root:root .main-grid[data-cols="3"] > .command-section, :root:root:root:root .main-grid[data-cols="4"] > .command-section { grid-column:span 2; grid-row:span 2; }
+:root:root:root:root .main-grid[data-cols="2"] > #panel-notes { grid-column:span 2; }
+#panel-links .links-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,5rem),1fr)); }
+
+/* beat simple.css, which strips the hero card and reorders weather on phones */
+:root:root:root:root .main-grid > .command-section { display:flex; position:relative; z-index:5; margin:0; padding:clamp(16px,3vw,32px); background:var(--bg-secondary) !important; border:1px solid var(--border-color) !important; border-radius:18px; }
+.cc-search { position:relative; }
+.cc-brand span { min-width:0; overflow-wrap:anywhere; }
+:root:root:root:root .command-section #commandInput { border-color:var(--field-border,var(--border-color)); padding-inline:22px 72px; min-width:0; text-overflow:ellipsis; }
+:root:root:root:root .command-section #commandInput:focus { border-color:var(--border-active); }
+:root:root:root:root .main-grid > .weather-header { order:-1; width:auto; margin:0; flex-wrap:wrap; border-radius:14px; }
+html.theme-clean { --field-border:#8A8072; }
+html.theme-cleandark { --field-border:#6E798B; }
+
+/* compact prayer card (grid only; fullscreen is unchanged) */
+.main-grid > #panel-today :is(.td-bismillah,.td-orn) { display:none; }
+.main-grid > #panel-today .prayer-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(4.5em,1fr)); gap:4px; }
+.main-grid > #panel-today .prayer-row { flex-direction:column; align-items:center; justify-content:center; gap:2px; min-width:0; padding:6px 2px; }
+
+/* glass dock */
+.cc-dock { position:fixed; z-index:50; bottom:calc(14px + env(safe-area-inset-bottom,0px)); left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:8px; max-width:calc(100vw - 20px); overflow-x:auto; padding:8px 14px; border-radius:999px; border:1px solid var(--border-color); background:color-mix(in srgb,var(--bg-secondary) 75%,transparent); backdrop-filter:blur(14px); box-shadow:0 8px 24px -10px #0006; }
+.cc-dock button { flex:0 0 auto; display:grid; place-items:center; width:44px; height:44px; padding:0; border-radius:50%; border:0; background:none; color:var(--text-primary); cursor:pointer; font-size:16px; }
+.cc-dock button[data-theme] { width:32px; background-clip:padding-box; }
+.cc-dock button[data-theme]::before { content:""; width:22px; height:22px; border-radius:50%; background:var(--swatch); border:1px solid var(--field-border,var(--text-primary)); }
+.cc-dock svg { width:24px; height:24px; }
+.cc-dock button[aria-pressed="true"] { outline:2px solid var(--text-accent); outline-offset:2px; }
+.cc-dock button:focus-visible { outline:2px solid var(--text-primary); }
+body { padding-bottom:calc(92px + env(safe-area-inset-bottom,0px)); }
+
+/* pass 2 */
+[dir="rtl"] .panel::after { display:none; } /* sweep parked at left:-100% was scrollable in RTL */
+.ic { width:24px; height:24px; flex:none; vertical-align:middle; }
+#micBtn.on .ic rect { fill:currentColor; }
+.cc-search #micBtn { top:50%; translate:0 -50%; display:grid; place-items:center; }
+.cc-chips { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:-8px; }
+.cc-chip, .cc-lang { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:0 14px; border:1px solid var(--border-color); border-radius:999px; background:var(--bg-secondary); color:var(--text-primary); font:inherit; cursor:pointer; }
+.main-grid > .cc-side { order:-1; display:flex; flex-wrap:wrap; gap:var(--gap); min-width:0; }
+:root:root:root:root .cc-side > .weather-header { display:flex; flex:3 1 9rem; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; width:auto; min-width:0; margin:0; padding:14px; border-radius:14px; }
+.cc-lang { flex:1 0 5rem; flex-direction:column; border-radius:14px; }
+.cc-progress { height:6px; margin-top:12px; border-radius:6px; background:var(--bg-tertiary); overflow:hidden; flex:none; }
+.cc-progress i { display:block; height:100%; background:var(--text-accent); transform-origin:left; transition:transform .45s var(--spring, ease-out); }
+[dir="rtl"] .cc-progress i { transform-origin:right; }
+/* critically damped spring for movement; plain ease for fades */
+@supports (transition-timing-function: linear(0, 1)) { :root { --spring: linear(0,.156,.408,.62,.769,.864,.922,.956,.976,.988,1); } }
+@keyframes ccMove { from { translate:0 18px; } }
+@keyframes ccFade { from { opacity:0; } }
+:root:root:root:root .main-grid > .panel.tile-in, .link-item.tile-in { animation:ccMove .5s var(--spring, ease-out) backwards, ccFade .2s ease-out backwards; animation-delay:calc(var(--i, var(--j, 0)) * 40ms); }
+.main-grid > .panel, .link-item, .cc-chip, .cc-lang { transition:transform .35s var(--spring, ease-out), opacity .2s ease-out, border-color .2s ease-out; }
+.prayer-row.next { animation-iteration-count:3; }
