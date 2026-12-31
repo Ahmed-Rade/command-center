@@ -1,4 +1,4 @@
-<p align="center"><img src="android-chrome-512x512.png" width="96" alt="Command Center logo"></p>
+<p align="center"><img src="assets/icons/android-chrome-512x512.png" width="96" alt="Command Center logo"></p>
 <h1 align="center">Command Center</h1>
 <p align="center">A personal start page in English and العربية. Built by Ahmed Radi.</p>
 <p align="center"><a href="https://ahmed-rade.github.io/command-center/"><b>Open the live app</b></a></p>

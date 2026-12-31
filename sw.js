@@ -2,39 +2,39 @@
 // Cache-first for static assets so repeat visits load instantly and the
 // dashboard keeps working offline. Bump CACHE_VERSION whenever any cached
 // file changes so clients pick up the new version instead of stale assets.
-const CACHE_VERSION = 'cc-v28';
+const CACHE_VERSION = 'cc-v29';
 const PRECACHE_URLS = [
     './',
     './index.html',
-    './style.css',
-    './script.js',
-    './simple.css',
-    './simple.js',
-    './lang.js',
-    './themes.css',
-    './themes.js',
-    './tiles.css',
-    './tiles.js',
-    './fs.css',
-    './alabaster.css',
-    './alabaster.js',
-    './extras.js',
-    './fs.js',
+    './css/style.css',
+    './js/script.js',
+    './css/simple.css',
+    './js/simple.js',
+    './js/lang.js',
+    './css/themes.css',
+    './js/themes.js',
+    './css/tiles.css',
+    './js/tiles.js',
+    './css/fs.css',
+    './css/alabaster.css',
+    './js/alabaster.js',
+    './js/extras.js',
+    './js/fs.js',
     './site.webmanifest',
-    './favicon.ico',
-    './favicon.svg',
-    './favicon-16x16.png',
-    './favicon-32x32.png',
-    './apple-touch-icon.png',
-    './android-chrome-192x192.png',
-    './android-chrome-512x512.png',
-    './maskable-512x512.png',
+    './assets/icons/favicon.ico',
+    './assets/icons/favicon.svg',
+    './assets/icons/favicon-16x16.png',
+    './assets/icons/favicon-32x32.png',
+    './assets/icons/apple-touch-icon.png',
+    './assets/icons/android-chrome-192x192.png',
+    './assets/icons/android-chrome-512x512.png',
+    './assets/icons/maskable-512x512.png',
 ];
 
 self.addEventListener('install', (e) => {
     self.skipWaiting();
     e.waitUntil(
-        caches.open(CACHE_VERSION).then((cache) => cache.addAll(PRECACHE_URLS).catch(() => {
+        caches.open(CACHE_VERSION).then((cache) => cache.addAll(PRECACHE_URLS.map((u) => new Request(u, { cache: 'reload' }))).catch(() => {
             // Don't fail install if one asset 404s — cache whatever did succeed.
         }))
     );
@@ -112,8 +112,8 @@ async function fireAlarm(label, body) {
     await clearAlarm();
     await self.registration.showNotification('⏰ ' + (label || 'Timer Done!'), {
         body: body || 'Your countdown has finished. Tap to open.',
-        icon: './android-chrome-192x192.png',
-        badge: './favicon-32x32.png',
+        icon: './assets/icons/android-chrome-192x192.png',
+        badge: './assets/icons/favicon-32x32.png',
         vibrate: [300, 100, 300, 100, 300],
         requireInteraction: true,  // stays visible until user acts
         tag: 'cc-timer',           // replaces itself if fired twice
